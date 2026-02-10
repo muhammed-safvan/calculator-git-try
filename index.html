@@ -1,11 +1,138 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Calculator</title>
+    <title>iOS Calculator</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: black; /* Changed to black */
+            font-family: 'Arial', sans-serif;
+        }
+        .calculator {
+            width: 300px;
+            border-radius: 20px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+            background-color: white;
+        }
+        .display {
+            background-color: #222;
+            color: white;
+            padding: 20px;
+            font-size: 2em;
+            text-align: right;
+            border-top-left-radius: 20px;
+            border-top-right-radius: 20px;
+        }
+        .buttons {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            padding: 10px;
+        }
+        .button {
+            padding: 20px;
+            border-radius: 10px;
+            background-color: #f9f9f9;
+            text-align: center;
+            font-size: 1.5em;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        .button:hover {
+            background-color: #e0e0e0;
+        }
+        .button.operator {
+            background-color: #ff9500;
+            color: white;
+        }
+        .button.operator:hover {
+            background-color: #e68a00;
+        }
+    </style>
 </head>
 <body>
-    
+    <div class="calculator">
+        <div class="display" id="display">0</div>
+        <div class="buttons">
+            <div class="button" onclick="appendToDisplay('7')">7</div>
+            <div class="button" onclick="appendToDisplay('8')">8</div>
+            <div class="button" onclick="appendToDisplay('9')">9</div>
+            <div class="button operator" onclick="setOperator('/')">÷</div>
+            <div class="button" onclick="appendToDisplay('4')">4</div>
+            <div class="button" onclick="appendToDisplay('5')">5</div>
+            <div class="button" onclick="appendToDisplay('6')">6</div>
+            <div class="button operator" onclick="setOperator('*')">×</div>
+            <div class="button" onclick="appendToDisplay('1')">1</div>
+            <div class="button" onclick="appendToDisplay('2')">2</div>
+            <div class="button" onclick="appendToDisplay('3')">3</div>
+            <div class="button operator" onclick="setOperator('-')">−</div>
+            <div class="button" onclick="clearDisplay()">C</div>
+            <div class="button" onclick="appendToDisplay('0')">0</div>
+            <div class="button operator" onclick="calculateResult()">=</div>
+            <div class="button operator" onclick="setOperator('+')">+</div>
+        </div>
+    </div>
+
+    <script>
+        let currentInput = '';
+        let operator = '';
+        let firstOperand = null;
+
+        function appendToDisplay(value) {
+            const display = document.getElementById('display');
+            if (currentInput.length < 10) {
+                currentInput += value;
+                display.innerText = currentInput;
+            }
+        }
+
+        function setOperator(op) {
+            if (currentInput === '') return;
+            if (firstOperand === null) {
+                firstOperand = parseFloat(currentInput);
+            } else {
+                calculateResult();
+            }
+            operator = op;
+            currentInput = '';
+        }
+
+        function calculateResult() {
+            if (firstOperand === null || currentInput === '') return;
+            const secondOperand = parseFloat(currentInput);
+            let result;
+            switch (operator) {
+                case '+':
+                    result = firstOperand + secondOperand;
+                    break;
+                case '-':
+                    result = firstOperand - secondOperand;
+                    break;
+                case '*':
+                    result = firstOperand * secondOperand;
+                    break;
+                case '/':
+                    result = firstOperand / secondOperand;
+                    break;
+            }
+            currentInput = result.toString();
+            firstOperand = null;
+            operator = '';
+            document.getElementById('display').innerText = currentInput;
+        }
+
+        function clearDisplay() {
+            currentInput = '';
+            firstOperand = null;
+            operator = '';
+            document.getElementById('display').innerText = '0';
+        }
+    </script>
 </body>
 </html>
